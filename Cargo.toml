@@ -1,0 +1,26 @@
+[package]
+name = "schrodinger-plugin-redact"
+version = "0.3.0"
+edition = "2021"
+description = "Redact personal identifiers and secrets from a clip before pasting it"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+schrodinger-plugin-sdk = { git = "https://github.com/georgemandis/schrodinger-plugin-sdk" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+libc = "0.2"
+png = "0.17"
+tempfile = "3"
+
+# Reading the text in a picture is the operating system's work; only macOS
+# has it, so only macOS builds link loupe.
+[target.'cfg(target_os = "macos")'.dependencies]
+loupe-rs = { git = "https://github.com/georgemandis/loupe-rs" }
+
+[dev-dependencies]
+flate2 = "1"

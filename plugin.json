@@ -1,0 +1,82 @@
+{
+  "id": "redact",
+  "name": "Redact",
+  "version": "0.3.0",
+  "description": "Paste a clip, or a picture of text, with its personal identifiers and secrets hidden",
+  "author": "georgemandis",
+  "type": "native",
+  "entry": {
+    "macos-arm64": "lib/libschrodinger_plugin_redact.dylib",
+    "linux-x86_64": "lib/libschrodinger_plugin_redact.so",
+    "windows-x86_64": "lib/schrodinger_plugin_redact.dll"
+  },
+  "platforms": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "modes": [
+    {
+      "id": "all",
+      "label": "Everything",
+      "default": true
+    },
+    {
+      "id": "secrets",
+      "label": "Secrets only"
+    }
+  ],
+  "config": {
+    "style": {
+      "type": "select",
+      "default": "Label: [EMAIL]",
+      "label": "Replace with",
+      "description": "Numbered labels give the same value the same number, so the text still shows who is who.",
+      "options": [
+        "Label: [EMAIL]",
+        "Numbered label: [EMAIL_1]",
+        "Bar: ████"
+      ]
+    },
+    "bar": {
+      "type": "select",
+      "default": "█",
+      "label": "Bar character",
+      "description": "Used when replacing with a bar.",
+      "options": [
+        "█",
+        "•",
+        "*",
+        "X"
+      ]
+    },
+    "level": {
+      "type": "select",
+      "default": "Standard",
+      "label": "How much to redact",
+      "description": "Standard hides what it can recognize. Cautious also hides every long number and anything that looks like a generated code, which catches more and hides harmless things such as order numbers too.",
+      "options": [
+        "Standard",
+        "Cautious: also long numbers and generated-looking codes"
+      ]
+    },
+    "network": {
+      "type": "boolean",
+      "default": true,
+      "label": "Redact IP and MAC addresses"
+    },
+    "names": {
+      "type": "boolean",
+      "default": true,
+      "label": "Redact names of people (macOS only)",
+      "description": "Uses the language tagger built into macOS. It is a best effort: it misses some names, especially a first name on its own, and sometimes hides a word that is not one."
+    },
+    "places": {
+      "type": "boolean",
+      "default": false,
+      "label": "Redact places (macOS only)",
+      "description": "Cities, regions and countries, from the same tagger. It finds about half of them."
+    }
+  },
+  "preview": true
+}
