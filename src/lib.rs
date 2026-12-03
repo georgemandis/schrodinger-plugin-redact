@@ -260,7 +260,27 @@ impl NativePlugin for RedactPlugin {
                 None => return Ok(AnalysisData::empty()),
             },
         };
-        let all: Vec<Span> = texts.iter().flat_map(|text| findings(text, "all", &settings, tagged(text, &settings))).collect();
+        // Finding names means launching the system's tagger, which costs
+        // more than everything else here put together, and this runs for
+        // every clip that is copied. So for text, whether to offer Redact is
+        // decided from the patterns alone (which include names the text
+        // points out, as in "Name: Jane Whitfield"); the tagger runs when
+        // the format is previewed or used. A picture has already paid for
+        // reading its words, so it is checked in full.
+        let is_picture = data.has("readings");
+        let all: Vec<Span> = texts
+            .iter()
+            .flat_map(|text| {
+                let names = if is_picture {
+                    tagged(text, &settings)
+                } else if settings.names {
+                    detect::pointed_out_names(text)
+                } else {
+                    Vec::new()
+                };
+                findings(text, "all", &settings, names)
+            })
+            .collect();
         if !all.is_empty() {
             data = data.set("any", true);
         }

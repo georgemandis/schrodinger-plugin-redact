@@ -1,7 +1,7 @@
 {
   "id": "redact",
   "name": "Redact",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Paste a clip, or a picture of text, with its personal identifiers and secrets hidden",
   "author": "georgemandis",
   "type": "native",
